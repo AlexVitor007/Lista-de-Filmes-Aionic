@@ -1,0 +1,34 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Filmes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-searchbar
+    [(ngModel)]="searchQuery"
+    (ionChange)="searchMovies()"
+    placeholder="Buscar filmes...">
+  </ion-searchbar>
+
+  <ion-list>
+    <ion-item
+      button
+      detail="true"
+      (click)="openDetails(movie.id)"
+      *ngFor="let movie of movies">
+
+      <ion-thumbnail slot="start">
+        <img [src]="'https://image.tmdb.org/t/p/w200' + movie.poster_path" />
+      </ion-thumbnail>
+
+      <ion-label>
+        <h2>{{ movie.title }}</h2>
+        <p>{{ movie.release_date | date }}</p>
+      </ion-label>
+
+    </ion-item>
+  </ion-list>
+
+</ion-content>

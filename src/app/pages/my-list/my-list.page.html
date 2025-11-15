@@ -1,0 +1,18 @@
+<ion-content>
+
+  <!-- Mostrar lista apenas se houver filmes -->
+  <ion-list *ngIf="movies.length > 0">
+    <ion-item *ngFor="let movie of movies" (click)="openDetails(movie)" button detail="true">
+      <ion-label>
+        {{ movie.title }}
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <!-- Mostrar mensagem se a lista estiver vazia -->
+  <div *ngIf="movies.length === 0" class="empty-state">
+    <ion-icon name="alert-circle-outline"></ion-icon>
+    <p>Nenhum filme adicionado ainda.</p>
+  </div>
+
+</ion-content>

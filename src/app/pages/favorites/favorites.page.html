@@ -1,0 +1,26 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Favoritos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ng-container *ngIf="favorites.length > 0; else vazio">
+    <ion-list>
+      <ion-item *ngFor="let filme of favorites">
+        <ion-label>
+          <h2>{{ filme.title }}</h2>
+          <p>{{ filme.release_date }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </ng-container>
+
+  <ng-template #vazio>
+    <div class="center">
+      <h3>Nenhum filme favoritado ainda</h3>
+    </div>
+  </ng-template>
+
+</ion-content>

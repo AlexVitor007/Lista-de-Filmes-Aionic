@@ -1,0 +1,7 @@
+{
+  "name": "MyMovieList",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
